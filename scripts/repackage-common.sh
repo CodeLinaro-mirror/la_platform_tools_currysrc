@@ -106,6 +106,7 @@ fi
 DEFAULT_CONSTRUCTORS_FILE=${SRCGEN_DIR}/default-constructors.txt
 CORE_PLATFORM_API_FILE=${SRCGEN_DIR}/core-platform-api.txt
 STABLE_CORE_PLATFORM_API_FILE=${SRCGEN_DIR}/stable-core-platform-api.txt
+MODULE_API_FILE=${SRCGEN_DIR}/module-api.txt
 INTRA_CORE_API_FILE=${SRCGEN_DIR}/intra-core-api.txt
 UNSUPPORTED_APP_USAGE_FILE=${SRCGEN_DIR}/unsupported-app-usage.json
 FLAGGED_API_FILE=${SRCGEN_DIR}/flagged-api.json
@@ -135,6 +136,12 @@ fi
 if [[ -f "${STABLE_CORE_PLATFORM_API_FILE}" ]]; then
   echo "Adding CorePlatformApi(status=STABLE) annotations from ${STABLE_CORE_PLATFORM_API_FILE}"
   REPACKAGE_ARGS="${REPACKAGE_ARGS}${SEP}--stable-core-platform-api-file ${STABLE_CORE_PLATFORM_API_FILE}"
+  SEP=" "
+fi
+
+if [[ -f "${MODULE_API_FILE}" ]]; then
+  echo "Adding SystemApi(client=MODULE_LIBRARIES) annotations from ${MODULE_API_FILE}"
+  REPACKAGE_ARGS="${REPACKAGE_ARGS}${SEP}--module-api-file ${MODULE_API_FILE}"
   SEP=" "
 fi
 
